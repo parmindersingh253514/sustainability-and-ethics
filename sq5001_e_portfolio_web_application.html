@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[StudentNumber] – SQ5001 E-Portfolio | Sustainability and Ethics for Machines and Humans</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Merriweather for scholarly editorial contrast -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            tealbrand: {
+              DEFAULT: '#0f4c5c',
+              dark: '#09313b',
+              light: '#e6f2f5',
+              mid: '#1f6f83'
+            },
+            slateink: {
+              DEFAULT: '#1f2933',
+              muted: '#4b5563',
+              border: '#d9e2ec',
+              surface: '#f8fafc'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Merriweather', 'Georgia', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Focus ring for strict WCAG keyboard accessibility */
+    :focus-visible {
+      outline: 3px solid #0f4c5c;
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+    /* Skip link hidden until focused */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+    .skip-link:focus {
+      position: fixed;
+      top: 0.75rem;
+      left: 0.75rem;
+      width: auto;
+      height: auto;
+      padding: 0.75rem 1.25rem;
+      background: #0f4c5c;
+      color: #ffffff;
+      font-weight: 600;
+      z-index: 100;
+      border-radius: 0.5rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+  </style>
+</head>
+<body class="bg-white text-slateink font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Skip to Main Content Link (WCAG 2.1 AA) -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Persistent Header -->
+  <header class="bg-white border-b border-slateink-border sticky top-0 z-40 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-2">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-3 border-b border-slateink-border/70">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-tealbrand">
+            Harper Adams University &middot; SQ5001
+          </p>
+          <h1 class="text-lg sm:text-xl font-bold text-slateink leading-tight">
+            Sustainability and Ethics for Machines and Humans
+          </h1>
+        </div>
+        <div class="flex items-center gap-3 text-sm">
+          <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-tealbrand-light text-tealbrand font-semibold border border-tealbrand/20">
+            Student No: [StudentNumber]
+          </span>
+          <span class="hidden md:inline text-slateink-muted text-xs">
+            Due: 13 Jan 2027, 15:00
+          </span>
+        </div>
+      </div>
+
+      <!-- Primary Navigation Tabs -->
+      <nav aria-label="Primary e-portfolio navigation" class="pt-2 overflow-x-auto">
+        <ul id="nav-tabs" class="flex items-center gap-1 sm:gap-2 min-w-max pb-1" role="tablist">
+          <!-- Populated by JavaScript -->
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Region -->
+  <main id="main-content" tabindex="-1" class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+    <!-- Dynamic view content renders here -->
+    <div id="view-container"></div>
+  </main>
+
+  <!-- Persistent Footer -->
+  <footer class="bg-slateink-surface border-t border-slateink-border mt-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slateink-muted">
+      <p>
+        &copy; 2027 <strong>[StudentNumber]</strong> &middot; Harper Adams University &middot; Module Tutor: Jun Li
+      </p>
+      <div class="flex items-center gap-4">
+        <button type="button" onclick="navigateTo('references')" class="text-tealbrand hover:underline font-medium">
+          References
+        </button>
+        <button type="button" onclick="navigateTo('ai-ack')" class="text-tealbrand hover:underline font-medium">
+          AI Acknowledgement
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Application Logic & Content Data -->
+  <script>
+    /**
+     * Navigation tab configuration mapping IDs to labels and accessible titles.
+     */
+    const NAV_ITEMS = [
+      { id: 'home', label: 'Home' },
+      { id: 'post-1', label: 'Post 1 (LO1)' },
+      { id: 'post-2', label: 'Post 2 (LO2)' },
+      { id: 'post-3', label: 'Post 3 (LO3)' },
+      { id: 'post-4', label: 'Post 4 (LO4)' },
+      { id: 'post-5', label: 'Post 5 (LO5)' },
+      { id: 'references', label: 'References' },
+      { id: 'ai-ack', label: 'AI Acknowledgement' }
+    ];
+
+    /**
+     * Structured academic content for the 5 blog posts mapped to LO1–LO5.
+     */
+    const POSTS = [
+      {
+        id: 'post-1',
+        number: 1,
+        lo: 'LO1',
+        loTitle: 'Evaluate ethical implications and challenges in real-world scenarios',
+        title: 'Autonomous Agricultural Robotics: Efficiency vs. Rural Livelihoods',
+        readTime: '5 min read',
+        wordCount: '[~600 words]',
+        tags: ['LO1', 'Agri-Tech', 'Labour Ethics'],
+        summary: 'Evaluates the moral implications of deploying autonomous tractors and robotic harvesters in modern UK farming using utilitarian and deontological frameworks.',
+        sections: [
+          {
+            heading: '1. The Ethical & Sustainability Issue',
+            body: 'Autonomous agricultural robotics—ranging from GPS-guided tractors to AI-powered weeders and robotic fruit pickers—promise to address chronic rural labour shortages while optimising chemical inputs. However, rapid automation raises pressing ethical challenges regarding technological unemployment, the deskilling of farmworkers, and the widening economic gap between capital-rich agribusinesses and small family farms.',
+            prompt: '[Expand with your analysis/sources: Define a specific autonomous farming system (e.g., Hands Free Hectare or robotic weeding platforms) and link it to relevant UK agricultural policy or sustainability targets.]'
+          },
+          {
+            heading: '2. Critical Discussion & Evidence',
+            body: 'Applying a utilitarian framework highlights potential net benefits: reduced herbicide run-off, lower soil compaction from lighter autonomous units, and increased food security. Conversely, a deontological (duty-based) perspective questions whether treating rural workers merely as replaceable cost variables violates human dignity and community obligations. Empirical research suggests that automation rarely eliminates jobs evenly; instead, it displaces routine manual roles while concentrating demand in high-skill mechatronics and data-engineering roles.',
+            prompt: '[Expand with your analysis/sources: Cite peer-reviewed studies on agricultural robotics adoption, environmental impact metrics, and classical ethical theory (e.g., Mill, Kant).]'
+          },
+          {
+            heading: '3. Competing Perspectives & Trade-offs',
+            body: 'Agribusiness proponents argue that without automation, rising input costs and post-Brexit labour constraints threaten domestic food supply. Trade unions and rural sociologists counter that unchecked deployment accelerates rural depopulation and erodes local economic resilience. A critical trade-off therefore emerges between macroeconomic productivity and equitable social transition.',
+            prompt: '[Expand with your analysis/sources: Compare perspectives from equipment manufacturers, farmers, policymakers, and rural communities.]'
+          },
+          {
+            heading: '4. Conclusion & Reflection',
+            body: 'Ethical deployment of autonomous agricultural robotics requires moving beyond a purely efficiency-driven model. By pairing technological rollout with targeted reskilling programmes, cooperative machinery-sharing schemes for smaller farms, and right-to-repair guarantees, society can capture environmental gains without undermining rural livelihoods.',
+            prompt: '[Expand with your analysis/sources: Reflect on how your perspective evolved and state one practical policy or engineering recommendation.]'
+          }
+        ],
+        references: [
+          'Sparrow, R. and Howard, M. (2021) \'Robots in agriculture: prospects, impacts, ethics, and policy\', Precision Agriculture, 22, pp. 818–833.',
+          'Rose, D.C. and Chilvers, J. (2018) \'Agriculture 4.0: Broadening responsible innovation in an era of smart farming\', Frontiers in Sustainable Food Systems, 2, p. 87.'
+        ]
+      },
+      {
+        id: 'post-2',
+        number: 2,
+        lo: 'LO2',
+        loTitle: 'Assess balance between technological advancement and ethical considerations',
+        title: 'Smart Surveillance & Privacy Trade-offs in Connected Environments',
+        readTime: '5 min read',
+        wordCount: '[~600 words]',
+        tags: ['LO2', 'Data Privacy', 'Governance'],
+        summary: 'Assesses the tension between security, operational optimisation, and individual privacy in sensor-rich smart workplaces and public spaces.',
+        sections: [
+          {
+            heading: '1. The Ethical & Sustainability Issue',
+            body: 'Modern warehouses, campuses, and smart cities increasingly rely on interconnected cameras, computer vision, and biometric sensors to enhance safety, monitor asset flows, and reduce energy waste. Yet ubiquitous sensing creates substantial tensions regarding informed consent, data minimisation, and the normalisation of continuous surveillance.',
+            prompt: '[Expand with your analysis/sources: Introduce a concrete smart-environment scenario (e.g., AI-enabled workplace safety cameras or smart urban lighting sensors).]'
+          },
+          {
+            heading: '2. Critical Discussion & Evidence',
+            body: 'Technological advancement enables real-time anomaly detection and measurable operational gains, such as preventing machinery collisions or optimising HVAC usage. From an ethical standpoint, however, the principle of proportionality must be tested: does the collected data strictly serve a legitimate purpose, or does function creep turn safety infrastructure into employee micro-management? Under UK GDPR principles, lawful processing demands transparency, purpose limitation, and rigorous impact assessments.',
+            prompt: '[Expand with your analysis/sources: Reference UK GDPR / ICO guidance and academic literature on surveillance capitalism or workplace privacy.]'
+          },
+          {
+            heading: '3. Competing Perspectives & Trade-offs',
+            body: 'Organisations and facility managers emphasise duty of care, theft reduction, and sustainability savings achieved through occupancy analytics. Privacy advocates and workers emphasise psychological safety, autonomy, and the chilling effect of constant monitoring. Balancing these demands requires evaluating less intrusive alternatives such as edge-based anonymisation.',
+            prompt: '[Expand with your analysis/sources: Discuss specific technical trade-offs, e.g., cloud-stored raw video vs. edge-processed metadata.]'
+          },
+          {
+            heading: '4. Conclusion & Reflection',
+            body: 'Advancement and privacy need not be zero-sum if privacy-by-design is embedded at the architectural stage. Adopting data minimisation, clear retention limits, and participatory governance ensures connected systems deliver safety and sustainability without eroding human trust.',
+            prompt: '[Expand with your analysis/sources: Summarise the balance you would strike as a systems engineer designing a connected site.]'
+          }
+        ],
+        references: [
+          'Information Commissioner’s Office (ICO) (2023) Guidance on AI and Data Protection. Wilmslow: ICO.',
+          'Zuboff, S. (2019) The Age of Surveillance Capitalism. London: Profile Books.'
+        ]
+      },
+      {
+        id: 'post-3',
+        number: 3,
+        lo: 'LO3',
+        loTitle: 'Analyse case studies on ethical deployment, societal and moral impact',
+        title: 'Algorithmic Bias Case Study: Societal Impact of Automated Decision-Making',
+        readTime: '6 min read',
+        wordCount: '[~650 words]',
+        tags: ['LO3', 'Algorithmic Bias', 'Case Study'],
+        summary: 'Analyses a high-profile real-world case of algorithmic bias, examining how historical data skews automated outcomes and reinforces societal inequalities.',
+        sections: [
+          {
+            heading: '1. The Ethical & Sustainability Issue',
+            body: 'Automated decision-making (ADM) systems are frequently marketed as objective alternatives to fallible human judgement. In practice, models trained on historical datasets inherit and amplify existing structural biases, creating unequal outcomes in recruitment, lending, healthcare, and public services.',
+            prompt: '[Expand with your analysis/sources: Select your primary case study (e.g., Amazon’s scrapped AI recruiting tool, healthcare triage algorithms, or automated welfare screening) and summarise its timeline.]'
+          },
+          {
+            heading: '2. Critical Discussion & Evidence',
+            body: 'Examining the chosen case study reveals that bias originates not merely from malicious intent, but from unrepresentative training samples, proxy variables, and narrow optimisation metrics. When deployed at scale without independent auditing, algorithmic errors become systemic rather than isolated, disproportionately disadvantaging marginalised groups who often lack the resources to contest opaque decisions.',
+            prompt: '[Expand with your analysis/sources: Include specific documented statistics or findings from the case study and explain the type of bias (e.g., representation bias, historical bias).]'
+          },
+          {
+            heading: '3. Competing Perspectives & Trade-offs',
+            body: 'System developers often argue that algorithms process high volumes consistently and reduce average processing time. Affected communities and ethicists counter that speed cannot justify systemic unfairness, and that a lack of explainability violates procedural justice. Furthermore, organisations face a technical trade-off between maximising predictive accuracy and enforcing mathematical fairness constraints.',
+            prompt: '[Expand with your analysis/sources: Engage with at least two competing definitions of fairness (e.g., demographic parity vs. equalised odds).]'
+          },
+          {
+            heading: '4. Conclusion & Reflection',
+            body: 'The societal impact of biased ADM underscores that technical deployment is inherently a moral act. Mandatory algorithmic impact assessments, diverse engineering teams, and accessible human-in-the-loop appeal mechanisms are essential safeguards before automating high-stakes decisions.',
+            prompt: '[Expand with your analysis/sources: Conclude with key lessons engineers must carry into future projects.]'
+          }
+        ],
+        references: [
+          'Buolamwini, J. and Gebru, T. (2018) \'Gender shades: Intersectional accuracy disparities in commercial gender classification\', Proceedings of Machine Learning Research, 81, pp. 1–15.',
+          'O’Neil, C. (2016) Weapons of Math Destruction: How Big Data Increases Inequality and Threatens Democracy. London: Penguin.'
+        ]
+      },
+      {
+        id: 'post-4',
+        number: 4,
+        lo: 'LO4',
+        loTitle: 'Apply ethical principles to design, development and sustainable solutions',
+        title: 'Carbon & E-Waste Footprint of AI: Designing Sustainable Intelligence',
+        readTime: '5 min read',
+        wordCount: '[~600 words]',
+        tags: ['LO4', 'Sustainability', 'Green AI'],
+        summary: 'Applies ethical and sustainable engineering principles to reduce the energy, water, and hardware e-waste footprint across the AI and robotics lifecycle.',
+        sections: [
+          {
+            heading: '1. The Ethical & Sustainability Issue',
+            body: 'Public discourse around AI often treats software as immaterial, yet training and running large-scale models demands vast electricity, data-centre cooling water, and rare-earth minerals. Simultaneously, rapid hardware obsolescence in robotics and edge devices contributes to growing streams of hazardous electronic waste (e-waste).',
+            prompt: '[Expand with your analysis/sources: Cite concrete estimates for data-centre energy/water demand or lifecycle emissions of a comparable AI model/hardware unit.]'
+          },
+          {
+            heading: '2. Critical Discussion & Evidence',
+            body: 'Applying the principles of sustainable engineering and intergenerational justice requires evaluating AI systems across their entire cradle-to-grave lifecycle. Techniques from the "Green AI" movement—such as model pruning, quantisation, transfer learning, and reporting carbon intensity alongside accuracy—demonstrate that high performance does not always require ever-larger compute budgets.',
+            prompt: '[Expand with your analysis/sources: Reference standards or frameworks such as IEEE 7000, the EU AI Act sustainability provisions, or ISO 14040 LCA methodology.]'
+          },
+          {
+            heading: '3. Competing Perspectives & Trade-offs',
+            body: 'Commercial AI labs prioritise rapid scaling and benchmark dominance to capture market share, often externalising environmental costs onto local power grids and water supplies. Environmental advocates argue for compute caps, renewable-powered training schedules, and modular hardware designed for longevity and repairability. Engineers must weigh marginal accuracy gains against exponential energy increases.',
+            prompt: '[Expand with your analysis/sources: Discuss a real trade-off, such as edge inference energy efficiency vs. centralised cloud GPU utilisation.]'
+          },
+          {
+            heading: '4. Conclusion & Reflection',
+            body: 'Responsible innovation demands treating computational efficiency and hardware circularity as first-order design requirements. By embedding lifecycle assessment and "right-sized" model selection into engineering workflows, practitioners can align AI progress with global net-zero commitments.',
+            prompt: '[Expand with your analysis/sources: Propose a concise 3-point sustainable design checklist you would apply in practice.]'
+          }
+        ],
+        references: [
+          'Strubell, E., Ganesh, A. and McCallum, A. (2019) \'Energy and policy considerations for deep learning in NLP\', Proceedings of the 57th Annual Meeting of the ACL, pp. 3645–3650.',
+          'Schwartz, R. et al. (2020) \'Green AI\', Communications of the ACM, 63(12), pp. 54–63.'
+        ]
+      },
+      {
+        id: 'post-5',
+        number: 5,
+        lo: 'LO5',
+        loTitle: 'Synthesise knowledge through practical projects and ethical dilemmas',
+        title: 'Synthesis: Resolving a Fleet Autonomy Dilemma',
+        readTime: '6 min read',
+        wordCount: '[~650 words]',
+        tags: ['LO5', 'Synthesis', 'Decision-Making'],
+        summary: 'Synthesises ethical theories, regulatory guidance, and sustainability metrics to resolve a practical engineering dilemma involving an autonomous delivery fleet.',
+        sections: [
+          {
+            heading: '1. The Ethical & Sustainability Issue',
+            body: 'Imagine leading the engineering rollout of an autonomous last-mile delivery fleet. Ahead of launch, testing reveals an unresolved dilemma: enabling faster routing cuts per-parcel emissions by 18%, yet slightly increases near-miss incidents in crowded pedestrian zones during low-light conditions. How should an engineer ethically resolve this conflict?',
+            prompt: '[Expand with your analysis/sources: Tailor the dilemma to your discipline (e.g., logistics fleet, agricultural swarm, or assistive robot) and identify all key stakeholders.]'
+          },
+          {
+            heading: '2. Critical Discussion & Evidence',
+            body: 'Synthesising insights from LO1–LO4 provides a structured decision matrix. First, ethical theory (LO1) rules out trading preventable human harm purely for marginal emissions or profit gains. Second, governance principles (LO2) require transparent risk reporting and verifiable safety thresholds before public deployment. Third, historical case studies (LO3) warn that premature launches erode public trust irreparably. Fourth, sustainable design (LO4) encourages finding technical mitigations—such as daylight-restricted operating windows or enhanced sensor fusion—rather than forcing a false dichotomy.',
+            prompt: '[Expand with your analysis/sources: Reference a structured ethical decision-making model (e.g., IEEE Code of Ethics or UK Engineering Council Statement of Ethical Principles).]'
+          },
+          {
+            heading: '3. Competing Perspectives & Trade-offs',
+            body: 'Executive stakeholders may press to meet launch milestones to secure investor confidence, while safety engineers insist on halting deployment until night-time perception reaches parity with human vigilance. Municipal authorities seek congestion and carbon reductions without endangering vulnerable road users. Resolving these tensions requires honest escalation and documented sign-off criteria.',
+            prompt: '[Expand with your analysis/sources: Outline your decision matrix or scoring table weighing safety, sustainability, legality, and commercial viability.]'
+          },
+          {
+            heading: '4. Conclusion & Reflection',
+            body: 'The responsible engineering resolution is a phased deployment: restrict autonomous operations to validated low-risk conditions immediately while investing in sensor robustness and third-party safety verification. Reflecting across the entire SQ5001 portfolio demonstrates that ethical competence is not an obstacle to innovation, but the foundation of trustworthy and sustainable engineering.',
+            prompt: '[Expand with your analysis/sources: Add a final personal reflection on how SQ5001 has shaped your professional identity as an engineer.]'
+          }
+        ],
+        references: [
+          'Engineering Council & Royal Academy of Engineering (2017) Statement of Ethical Principles for the Engineering Profession. London: Engineering Council.',
+          'IEEE (2020) IEEE Code of Ethics. Available at: https://www.ieee.org/about/corporate/governance/p7-8.html (Accessed: 1 January 2027).'
+        ]
+      }
+    ];
+
+    /**
+     * Consolidated Harvard references across the portfolio.
+     */
+    const ALL_REFERENCES = [
+      'Buolamwini, J. and Gebru, T. (2018) \'Gender shades: Intersectional accuracy disparities in commercial gender classification\', <em>Proceedings of Machine Learning Research</em>, 81, pp. 1–15.',
+      'Engineering Council &amp; Royal Academy of Engineering (2017) <em>Statement of Ethical Principles for the Engineering Profession</em>. London: Engineering Council.',
+      'IEEE (2020) <em>IEEE Code of Ethics</em>. Available at: https://www.ieee.org/about/corporate/governance/p7-8.html (Accessed: 1 January 2027).',
+      'Information Commissioner’s Office (ICO) (2023) <em>Guidance on AI and Data Protection</em>. Wilmslow: ICO.',
+      'O’Neil, C. (2016) <em>Weapons of Math Destruction: How Big Data Increases Inequality and Threatens Democracy</em>. London: Penguin.',
+      'Rose, D.C. and Chilvers, J. (2018) \'Agriculture 4.0: Broadening responsible innovation in an era of smart farming\', <em>Frontiers in Sustainable Food Systems</em>, 2, p. 87.',
+      'Schwartz, R., Dodge, J., Smith, N.A. and Etzioni, O. (2020) \'Green AI\', <em>Communications of the ACM</em>, 63(12), pp. 54–63.',
+      'Sparrow, R. and Howard, M. (2021) \'Robots in agriculture: prospects, impacts, ethics, and policy\', <em>Precision Agriculture</em>, 22, pp. 818–833.',
+      'Strubell, E., Ganesh, A. and McCallum, A. (2019) \'Energy and policy considerations for deep learning in NLP\', <em>Proceedings of the 57th Annual Meeting of the Association for Computational Linguistics</em>, pp. 3645–3650.',
+      'Zuboff, S. (2019) <em>The Age of Surveillance Capitalism</em>. London: Profile Books.'
+    ];
+
+    let activeView = 'home';
+
+    /**
+     * Renders the persistent top navigation tabs with proper ARIA states.
+     */
+    function renderNav() {
+      const navList = document.getElementById('nav-tabs');
+      navList.innerHTML = NAV_ITEMS.map(item => {
+        const isActive = item.id === activeView;
+        return `
+          <li role="presentation">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="${isActive}"
+              aria-controls="main-content"
+              onclick="navigateTo('${item.id}')"
+              class="px-3 py-2 rounded-t-md text-sm font-medium transition-colors border-b-2 whitespace-nowrap ${
+                isActive
+                  ? 'border-tealbrand text-tealbrand bg-tealbrand-light/70 font-semibold'
+                  : 'border-transparent text-slateink-muted hover:text-tealbrand hover:bg-slateink-surface'
+              }"
+            >
+              ${item.label}
+            </button>
+          </li>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Generates the Home view HTML.
+     */
+    function renderHomeView() {
+      const cardsHtml = POSTS.map(post => `
+        <article class="group bg-white border border-slateink-border rounded-lg p-5 sm:p-6 shadow-sm hover:shadow-md hover:border-tealbrand/50 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex flex-wrap gap-1.5">
+                ${post.tags.map((tag, idx) => `
+                  <span class="inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full ${
+                    idx === 0
+                      ? 'bg-tealbrand text-white'
+                      : 'bg-tealbrand-light text-tealbrand border border-tealbrand/15'
+                  }">${tag}</span>
+                `).join('')}
+              </div>
+              <span class="text-xs text-slateink-muted font-medium">Post ${post.number}</span>
+            </div>
+            <h3 class="text-lg font-bold text-slateink group-hover:text-tealbrand transition-colors leading-snug mb-2">
+              <button type="button" onclick="navigateTo('${post.id}')" class="text-left hover:underline">
+                ${post.title}
+              </button>
+            </h3>
+            <p class="text-sm text-slateink-muted mb-4 leading-relaxed">
+              ${post.summary}
+            </p>
+          </div>
+          <div class="pt-4 border-t border-slateink-border/70 flex items-center justify-between text-xs text-slateink-muted">
+            <span>${post.readTime} &middot; ${post.wordCount}</span>
+            <button
+              type="button"
+              onclick="navigateTo('${post.id}')"
+              class="inline-flex items-center font-semibold text-tealbrand hover:text-tealbrand-dark"
+            >
+              Read post <span aria-hidden="true" class="ml-1">&rarr;</span>
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      return `
+        <section aria-labelledby="welcome-heading" class="mb-10 bg-slateink-surface border border-slateink-border border-l-4 border-l-tealbrand rounded-lg p-6 sm:p-8">
+          <p class="text-xs font-semibold uppercase tracking-wider text-tealbrand mb-2">Individual E-Portfolio &middot; 100% Module Weighting</p>
+          <h2 id="welcome-heading" class="text-2xl sm:text-3xl font-serif font-bold text-slateink mb-3">
+            Evaluating Ethics &amp; Sustainability in AI, Robotics, and Automation
+          </h2>
+          <p class="text-slateink-muted leading-relaxed max-w-3xl mb-4">
+            Welcome to my <strong>SQ5001</strong> e-portfolio for Harper Adams University. This collection presents five critically researched blog posts mapped directly to Module Learning Outcomes <strong>LO1–LO5</strong>, examining real-world ethical dilemmas, societal impacts, and sustainable engineering solutions.
+          </p>
+          <div class="flex flex-wrap gap-3 text-xs sm:text-sm">
+            <span class="px-3 py-1.5 rounded-md bg-white border border-slateink-border text-slateink font-medium">
+              <strong>Module Tutor:</strong> Jun Li
+            </span>
+            <span class="px-3 py-1.5 rounded-md bg-white border border-slateink-border text-slateink font-medium">
+              <strong>Submission:</strong> 13 January 2027, 15:00
+            </span>
+            <span class="px-3 py-1.5 rounded-md bg-white border border-slateink-border text-slateink font-medium">
+              <strong>Referencing:</strong> Harvard Style
+            </span>
+          </div>
+        </section>
+
+        <section aria-labelledby="posts-grid-heading">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+            <h2 id="posts-grid-heading" class="text-xl font-bold text-slateink">
+              E-Portfolio Blog Posts (LO1–LO5)
+            </h2>
+            <p class="text-sm text-slateink-muted">Select any card to read or edit the structured draft.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            ${cardsHtml}
+          </div>
+        </section>
+      `;
+    }
+
+    /**
+     * Generates a single blog post view HTML with Previous/Next navigation.
+     */
+    function renderPostView(post) {
+      const idx = POSTS.findIndex(p => p.id === post.id);
+      const prevPost = idx > 0 ? POSTS[idx - 1] : null;
+      const nextPost = idx < POSTS.length - 1 ? POSTS[idx + 1] : null;
+
+      const sectionsHtml = post.sections.map(sec => `
+        <section class="mb-8">
+          <h3 class="text-xl font-serif font-bold text-slateink mb-3 pb-1 border-b border-slateink-border/70">
+            ${sec.heading}
+          </h3>
+          <p class="text-slateink leading-relaxed mb-3 font-sans">
+            ${sec.body}
+          </p>
+          <div class="bg-tealbrand-light/60 border border-tealbrand/20 border-l-4 border-l-tealbrand rounded-r-md px-4 py-3 text-sm text-tealbrand-dark">
+            <strong class="font-semibold">Draft Prompt:</strong> ${sec.prompt}
+          </div>
+        </section>
+      `).join('');
+
+      const refsHtml = post.references.map(ref => `
+        <li class="pl-6 -indent-6 text-sm text-slateink-muted leading-relaxed">${ref}</li>
+      `).join('');
+
+      return `
+        <article class="max-w-3xl mx-auto">
+          <div class="mb-6">
+            <button type="button" onclick="navigateTo('home')" class="text-sm font-medium text-tealbrand hover:underline inline-flex items-center mb-4">
+              <span aria-hidden="true" class="mr-1">&larr;</span> Back to E-Portfolio Home
+            </button>
+            <div class="flex flex-wrap gap-2 mb-3">
+              ${post.tags.map((tag, i) => `
+                <span class="inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full ${
+                  i === 0 ? 'bg-tealbrand text-white' : 'bg-tealbrand-light text-tealbrand'
+                }">${tag}</span>
+              `).join('')}
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-serif font-bold text-slateink leading-tight mb-2">
+              Post ${post.number}: ${post.title}
+            </h2>
+            <p class="text-sm text-slateink-muted">
+              <strong>Mapped Outcome:</strong> ${post.lo} — ${post.loTitle}
+            </p>
+            <p class="text-xs text-slateink-muted mt-1">
+              ${post.readTime} &middot; Target length: ${post.wordCount} &middot; Last updated: January 2027
+            </p>
+          </div>
+
+          <hr class="border-slateink-border mb-8" />
+
+          ${sectionsHtml}
+
+          <section aria-labelledby="post-refs-heading" class="mt-10 p-6 bg-slateink-surface border border-slateink-border rounded-lg">
+            <h3 id="post-refs-heading" class="text-lg font-bold text-slateink mb-3">
+              Harvard References (Post ${post.number})
+            </h3>
+            <ul class="space-y-2">
+              ${refsHtml}
+            </ul>
+          </section>
+
+          <!-- Previous / Next Navigation -->
+          <nav aria-label="Post pagination" class="mt-10 pt-6 border-t border-slateink-border flex flex-col sm:flex-row justify-between gap-4">
+            ${prevPost ? `
+              <button
+                type="button"
+                onclick="navigateTo('${prevPost.id}')"
+                class="text-left px-4 py-3 rounded-lg border border-slateink-border hover:border-tealbrand hover:bg-tealbrand-light/40 transition-colors"
+              >
+                <span class="block text-xs text-slateink-muted uppercase tracking-wide">&larr; Previous Post</span>
+                <span class="text-sm font-semibold text-tealbrand">Post ${prevPost.number}: ${prevPost.title}</span>
+              </button>
+            ` : `<div></div>`}
+            ${nextPost ? `
+              <button
+                type="button"
+                onclick="navigateTo('${nextPost.id}')"
+                class="text-right px-4 py-3 rounded-lg border border-slateink-border hover:border-tealbrand hover:bg-tealbrand-light/40 transition-colors sm:ml-auto"
+              >
+                <span class="block text-xs text-slateink-muted uppercase tracking-wide">Next Post &rarr;</span>
+                <span class="text-sm font-semibold text-tealbrand">Post ${nextPost.number}: ${nextPost.title}</span>
+              </button>
+            ` : `
+              <button
+                type="button"
+                onclick="navigateTo('references')"
+                class="text-right px-4 py-3 rounded-lg border border-slateink-border hover:border-tealbrand hover:bg-tealbrand-light/40 transition-colors sm:ml-auto"
+              >
+                <span class="block text-xs text-slateink-muted uppercase tracking-wide">Next Section &rarr;</span>
+                <span class="text-sm font-semibold text-tealbrand">Consolidated References</span>
+              </button>
+            `}
+          </nav>
+        </article>
+      `;
+    }
+
+    /**
+     * Generates the consolidated Harvard References view.
+     */
+    function renderReferencesView() {
+      return `
+        <section class="max-w-3xl mx-auto" aria-labelledby="refs-page-heading">
+          <h2 id="refs-page-heading" class="text-2xl sm:text-3xl font-serif font-bold text-slateink mb-3">
+            Consolidated References
+          </h2>
+          <p class="text-slateink-muted mb-6">
+            All sources cited across Posts 1–5 formatted in <strong>Harvard referencing style</strong> (alphabetical order by lead author surname). Replace or expand these placeholder citations with the peer-reviewed literature, policy reports, and case studies used in your final drafts.
+          </p>
+          <div class="bg-slateink-surface border border-slateink-border rounded-lg p-6 sm:p-8">
+            <ul class="space-y-4">
+              ${ALL_REFERENCES.map(ref => `
+                <li class="pl-8 -indent-8 text-sm sm:text-base text-slateink leading-relaxed">${ref}</li>
+              `).join('')}
+            </ul>
+          </div>
+        </section>
+      `;
+    }
+
+    /**
+     * Generates the AI Acknowledgement view.
+     */
+    function renderAIAckView() {
+      return `
+        <section class="max-w-3xl mx-auto" aria-labelledby="ai-page-heading">
+          <h2 id="ai-page-heading" class="text-2xl sm:text-3xl font-serif font-bold text-slateink mb-3">
+            AI Tool Acknowledgement
+          </h2>
+          <p class="text-slateink-muted mb-6">
+            In accordance with Harper Adams University academic integrity guidance and SQ5001 assignment requirements, the following statement transparently documents any generative AI tools used during the preparation of this e-portfolio.
+          </p>
+
+          <div class="bg-white border border-slateink-border border-l-4 border-l-tealbrand rounded-lg p-6 sm:p-8 shadow-sm space-y-5">
+            <div>
+              <h3 class="text-base font-bold text-slateink mb-1">1. Tools Used</h3>
+              <p class="text-sm text-slateink-muted leading-relaxed">
+                [Insert tool name(s), e.g., Google Gemini / Microsoft Copilot / none — specify version and dates accessed].
+              </p>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-slateink mb-1">2. Purpose of Use</h3>
+              <ul class="list-disc pl-5 text-sm text-slateink-muted space-y-1.5">
+                <li>Generating the initial accessible HTML/CSS template structure for this GitHub-hosted e-portfolio.</li>
+                <li>Brainstorming initial topic mappings against Module Learning Outcomes LO1–LO5.</li>
+                <li>[Add or remove points to accurately reflect your own workflow, e.g., proofreading, checking readability].</li>
+              </ul>
+            </div>
+            <div>
+              <h3 class="text-base font-bold text-slateink mb-1">3. Human Oversight &amp; Originality Statement</h3>
+              <p class="text-sm text-slateink-muted leading-relaxed">
+                All final critical analysis, case study evaluation, ethical reasoning, reflections, and academic citations in this e-portfolio were researched, verified, and written by <strong>[StudentNumber]</strong>. AI-generated outputs were treated strictly as structural or editorial aids and were independently fact-checked against primary scholarly sources.
+              </p>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    /**
+     * Switches the active view, updates URL hash, re-renders UI, and manages focus for screen readers.
+     */
+    function navigateTo(viewId) {
+      activeView = viewId;
+      renderNav();
+
+      const container = document.getElementById('view-container');
+      if (viewId === 'home') {
+        container.innerHTML = renderHomeView();
+      } else if (viewId === 'references') {
+        container.innerHTML = renderReferencesView();
+      } else if (viewId === 'ai-ack') {
+        container.innerHTML = renderAIAckView();
+      } else {
+        const post = POSTS.find(p => p.id === viewId);
+        container.innerHTML = post ? renderPostView(post) : renderHomeView();
+      }
+
+      // Smoothly scroll to top and focus main landmark for accessibility
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const main = document.getElementById('main-content');
+      if (main) main.focus({ preventScroll: true });
+    }
+
+    // Initialise on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      navigateTo('home');
+    });
+  </script>
+</body>
+</html>
